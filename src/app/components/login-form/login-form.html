@@ -1,0 +1,32 @@
+<div class="row mt-3">
+    <div class="col-md-6 offset-md-3 col-xs-12">
+        <div class="card">
+            <div class="card-header">
+                {{ isLogin?"Prisijungimas":"Registracija" }}
+            </div>
+            <div class="card-body">
+                <form [formGroup]="loginForm" (submit)="onLogin()">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">El. pašto adresas</label>
+                        <input id="email" type="email" class="form-control" formControlName="email" [class.is-invalid]="isInvalid('email')">
+                        <div class="invalid-feedback">Įveskite validų el. pašto adresą</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Slaptažodis</label>
+                        <input id="password" type="password" class="form-control" formControlName="password" [class.is-invalid]="isInvalid('password')">
+                        <div class="invalid-feedback">Slaptažodis privalomas, mažiausiai 6 simboliai</div>
+                    </div>
+                    <div class="alert alert-danger" *ngIf="errorMessage()" role="alert">{{ errorMessage() }}</div>
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-success" [disabled]="!loginForm.valid">
+                            {{ isLogin?"Prisijungti":"Registruotis" }}
+                        </button>
+                        <button type="button" class="btn btn-info float-end" (click)="isLogin=!isLogin; errorMessage.set(null)">
+                            {{ isLogin?"Sukurti naują paskyrą":"Jau turiu paskyrą" }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

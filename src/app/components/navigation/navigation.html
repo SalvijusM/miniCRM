@@ -1,0 +1,11 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">mini CRM</a>
+    <ul *ngIf="isLoggedin()" class="navbar-nav me-auto">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/">Nauja įmonė</a>
+      </li>
+    </ul>
+    <button *ngIf="isLoggedin()" type="button" class="btn btn-secondary" (click)="logOut()">Atsijungti</button>
+  </div>
+</nav>
